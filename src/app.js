@@ -321,7 +321,7 @@ export function createApp() {
       at.addGrant({
         room: session.roomName,
         roomJoin: true,
-        canSubscribe: true,
+        canSubscribe: false,
         canPublish: false,
         canPublishData: true,
         canUpdateOwnMetadata: true
@@ -572,7 +572,7 @@ export function createApp() {
         try {
           const isAttendee = currentFloor.holderRole === 'attendee';
           await roomService.updateParticipant(session.roomName, currentFloor.holderId, {
-            permission: { canPublish: false, canSubscribe: !isAttendee, canPublishData: !isAttendee, canUpdateOwnMetadata: true },
+            permission: { canPublish: false, canSubscribe: false, canPublishData: !isAttendee, canUpdateOwnMetadata: true },
             attributes: { floor: '', floorRevokedReason: isAttendee ? 'The speaker is taking the floor' : '' }
           });
           const curPart = await roomService.getParticipant(session.roomName, currentFloor.holderId);
@@ -588,7 +588,7 @@ export function createApp() {
         permission: {
           canPublish: true,
           canPublishSources: [TrackSource.MICROPHONE],
-          canSubscribe: true,
+          canSubscribe: false,
           canPublishData: true,
           canUpdateOwnMetadata: true
         },
@@ -684,7 +684,7 @@ export function createApp() {
         if (p.permission?.canPublish && p.identity !== identity) {
           const isAttendee = p.identity.startsWith('att-');
           await roomService.updateParticipant(session.roomName, p.identity, {
-            permission: { canPublish: false, canSubscribe: !isAttendee, canPublishData: !isAttendee, canUpdateOwnMetadata: true },
+            permission: { canPublish: false, canSubscribe: false, canPublishData: !isAttendee, canUpdateOwnMetadata: true },
             attributes: { floor: '' }
           });
           const mic = p.tracks?.find(t => t.source === TrackSource.MICROPHONE || t.type === TrackType.AUDIO);
@@ -758,7 +758,7 @@ export function createApp() {
 
       const isAttendee = identity.startsWith('att-');
       await roomService.updateParticipant(session.roomName, identity, {
-        permission: { canPublish: false, canSubscribe: !isAttendee, canPublishData: !isAttendee, canUpdateOwnMetadata: true },
+        permission: { canPublish: false, canSubscribe: false, canPublishData: !isAttendee, canUpdateOwnMetadata: true },
         attributes: { floor: '' }
       });
 
